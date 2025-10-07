@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>etch a sketcher</title>
+    <link rel="icon" href="https://developedbygeo.github.io/Etch-a-sketch/img/logo.png">
+</head>
+<body>
+    <table id="grid"></table>
+    <button id="black"> black </button>
+    <button id="red"> red </button>
+    <button id="pink"> pink </button>
+    <button id="erase"> erase </button>
+    <button id="clear"> clear all </button>
+</body>
+<style>
+    body{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    table {
+        border-collapse: collapse;
+        width: 90vmin;
+        height: 90vmin;
+        border: 3px solid red;
+    }
+    td {
+        border: 1px solid black;
+        width: calc(90vmin / 16);
+        height: calc(90vmin / 16);
+    }
+    button#black{
+        width: 250px;
+        height: 100px;
+        font-size: large;
+        position: absolute;
+        top: 5%;
+        left: 7%;
+        background-color: black;
+        color: whitesmoke;
+    }
+    button#red{
+        width: 250px;
+        height: 100px;
+        font-size: large;
+        position: absolute;
+        top: 25%;
+        left: 7%;
+        background-color: rgb(240, 93, 93);
+        color:black;
+    }
+    button#pink{
+        width: 250px;
+        height: 100px;
+        font-size: large;
+        position: absolute;
+        top: 45%;
+        left: 7%;
+        background-color: pink;
+        color: black;
+    }
+    button#erase{
+        width: 250px;
+        height: 100px;
+        font-size: x-large;
+        position: absolute;
+        top: 65%;
+        left: 7%;
+        background-color: whitesmoke;
+        color: black;
+    }
+    button#clear{
+        width: 250px;
+        height: 100px;
+        font-size: x-large;
+        position: absolute;
+        top: 40%;
+        left: 78%;
+        background-color: whitesmoke;
+        color: black;
+    }
+    button {
+        border-radius: 30px;
+    }
+    button:hover{
+        transform: scale(1.2);
+        transition-duration: 0.3s;
+    }
+</style>
+<script>
+    const content=document.getElementById("grid");
+    const black=document.getElementById("black");
+    const red=document.getElementById("red");
+    const pink=document.getElementById("pink");
+    const erase=document.getElementById("erase");
+    const clear=document.getElementById("clear");
+
+    function box(no){
+        for(let i=0;i<no;i++){
+            const row=document.createElement("tr");
+            for(let j=0;j<no;j++){
+                const col=document.createElement("td");
+                row.appendChild(col);
+            }
+            content.appendChild(row);
+        }
+    }
+    box(16);
+
+    black.addEventListener("click",()=>{
+        const coloum=content.querySelectorAll("td");
+        coloum.forEach(col=>{
+            col.addEventListener("mouseover",()=>{
+                col.style.backgroundColor="black";
+            });
+        });
+    });
+    red.addEventListener("click",()=>{
+        const coloum=content.querySelectorAll("td");
+        coloum.forEach(col=>{
+            col.addEventListener("mouseover",()=>{
+                col.style.backgroundColor="red";
+            });
+        });
+    });
+    pink.addEventListener("click",()=>{
+        const coloum=content.querySelectorAll("td");
+        coloum.forEach(col=>{
+            col.addEventListener("mouseover",()=>{
+                col.style.backgroundColor="pink";
+            });
+        });
+    });
+    erase.addEventListener("click",()=>{
+        const coloum=content.querySelectorAll("td");
+        coloum.forEach(col=>{
+            col.addEventListener("mouseover",()=>{
+                col.style.backgroundColor="white";
+            });
+        });
+    });
+    clear.addEventListener("click",()=>{
+        const coloum=content.querySelectorAll("td");
+        coloum.forEach(col=>{
+            col.style.backgroundColor="";
+        });
+    });
+</script>
+</html>
